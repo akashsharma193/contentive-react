@@ -1,188 +1,173 @@
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Mail, Phone, MapPin } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
+import { Send, MessageCircle, Clock, ShieldCheck } from "lucide-react";
 
 const Contact = () => {
   const [formData, setFormData] = useState({
     name: "",
     mobile: "",
     company: "",
-    message: ""
+    message: "",
   });
-  const { toast } = useToast();
 
-  const handleSubmit = (e: React.MouseEvent) => {
+  const handleChange = (e) =>
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+
+  const handleSubmit = (e) => {
     e.preventDefault();
-    
+
     if (!formData.name || !formData.mobile || !formData.message) {
-      toast({
-        title: "Please fill in all required fields",
-        variant: "destructive"
-      });
+      alert("Please fill all required fields");
       return;
     }
 
-    const whatsappNumber = "919321050143";
-    const message = `Hello! I'm interested in your services.
+    const text = `Hello Contentive Tech Solutions,
 
-*Name:* ${formData.name}
-*Mobile:* ${formData.mobile}
-${formData.company ? `*Company:* ${formData.company}` : ""}
+    Name: ${formData.name}
+    Mobile: ${formData.mobile}
+    Company: ${formData.company || "N/A"}
 
-*Message:*
-${formData.message}
+    Message:
+    ${formData.message}`;
 
-Looking forward to hearing from you!`;
+    window.open(
+      `https://wa.me/919321050143?text=${encodeURIComponent(text)}`,
+      "_blank",
+    );
 
-    const encodedMessage = encodeURIComponent(message);
-    const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
-    
-    window.open(whatsappURL, '_blank');
-    
-    toast({
-      title: "Redirecting to WhatsApp!",
-      description: "Your message has been prepared and WhatsApp is opening."
-    });
-    
-    setTimeout(() => {
-      setFormData({ name: "", mobile: "", company: "", message: "" });
-    }, 1000);
-  };
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
+    setFormData({ name: "", mobile: "", company: "", message: "" });
   };
 
   return (
-    <section className="py-20">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-16 slide-up">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            Get In <span className="text-gradient">Touch</span>
+    <section
+      id="contact"
+      className="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 py-20 sm:py-24 xl:py-28"
+    >
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-3xl mx-auto text-center mb-16">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold uppercase text-white">
+            Contact <span className="text-primary">Us</span>
           </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Ready to transform your business? Let's discuss how we can help you achieve your goals.
+
+          <p className="mt-6 text-base sm:text-lg text-slate-400">
+            Have an idea, project, or challenge? Let’s discuss how we can build
+            a reliable and scalable digital solution together.
           </p>
         </div>
-        
-        <div className="grid lg:grid-cols-2 gap-12">
-          <div className="space-y-8">
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+          <div className="space-y-10">
             <div>
-              <h3 className="text-2xl font-semibold mb-6">Let's Start a Conversation</h3>
-              <p className="text-muted-foreground mb-8">
-                We're here to help you navigate your digital transformation journey. Reach out to us through any of the channels below.
+              <h3 className="text-xl xl:text-2xl font-semibold text-white mb-4 uppercase">
+                How we usually work
+              </h3>
+
+              <p className="text-slate-400 leading-relaxed">
+                We believe in clear communication and realistic execution. Every
+                conversation starts with understanding your goals before
+                proposing a solution.
               </p>
             </div>
-            
-            <div className="space-y-6">
-              <Card className="service-card">
-                <CardContent className="pt-6">
-                  <div className="flex items-center gap-4">
-                    <div className="p-3 bg-primary/10 rounded-lg">
-                      <Mail className="w-6 h-6 text-primary" />
-                    </div>
-                    <div>
-                      <h4 className="font-semibold">Email Us</h4>
-                      <p className="text-muted-foreground">contentive8@gmail.com</p>
-                    </div>
+
+            <div className="grid sm:grid-cols-2 gap-6">
+              {[
+                {
+                  icon: MessageCircle,
+                  title: "Quick Response",
+                  desc: "We usually reply on WhatsApp within 24 hours.",
+                },
+                {
+                  icon: Clock,
+                  title: "Clear Timelines",
+                  desc: "Transparent milestones and delivery planning.",
+                },
+                {
+                  icon: ShieldCheck,
+                  title: "No Sales Pressure",
+                  desc: "Free discussion, no forced commitments.",
+                },
+                {
+                  icon: ShieldCheck,
+                  title: "Direct Tech Team",
+                  desc: "Talk directly with people who build your product.",
+                },
+              ].map(({ icon: Icon, title, desc }) => (
+                <div
+                  key={title}
+                  className="rounded-xl border border-slate-700 bg-slate-900/60 p-5"
+                >
+                  <div className="flex items-center gap-4 mb-4">
+                    <span className="flex p-5 items-center justify-center rounded-md bg-secondary/10 text-secondary">
+                      <Icon size={20} />
+                    </span>
+                    <h4 className="font-semibold text-white uppercase">
+                      {title}
+                    </h4>
                   </div>
-                </CardContent>
-              </Card>
-              
-              <Card className="service-card">
-                <CardContent className="pt-6">
-                  <div className="flex items-center gap-4">
-                    <div className="p-3 bg-primary/10 rounded-lg">
-                      <Phone className="w-6 h-6 text-primary" />
-                    </div>
-                    <div>
-                      <h4 className="font-semibold">Call Us</h4>
-                      <p className="text-muted-foreground">8657677901 / 9321050143</p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-              
-              <Card className="service-card">
-                <CardContent className="pt-6">
-                  <div className="flex items-center gap-4">
-                    <div className="p-3 bg-primary/10 rounded-lg">
-                      <MapPin className="w-6 h-6 text-primary" />
-                    </div>
-                    <div>
-                      <h4 className="font-semibold">Visit Us</h4>
-                      <p className="text-muted-foreground">Sai Darshan Building, B/106, SV Rd, RNP Park, Bhayandar East, Mira Bhayandar, Maharashtra 401105</p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
+                  <p className="text-sm text-slate-400 leading-relaxed">
+                    {desc}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
-          
-          <Card className="tech-card">
-            <CardHeader>
-              <CardTitle>Send us a Message</CardTitle>
-              <CardDescription>
-                Fill out the form below and we'll redirect you to WhatsApp to send your message directly.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-6">
-                <div className="grid md:grid-cols-2 gap-4">
-                  <div>
-                    <Input
-                      name="name"
-                      placeholder="Your Name *"
-                      value={formData.name}
-                      onChange={handleInputChange}
-                      required
-                    />
-                  </div>
-                  <div>
-                    <Input
-                      name="mobile"
-                      type="tel"
-                      placeholder="Your Mobile Number *"
-                      value={formData.mobile}
-                      onChange={handleInputChange}
-                      required
-                    />
-                  </div>
-                </div>
-                
-                <div>
-                  <Input
-                    name="company"
-                    placeholder="Company Name (Optional)"
-                    value={formData.company}
-                    onChange={handleInputChange}
-                  />
-                </div>
-                
-                <div>
-                  <Textarea
-                    name="message"
-                    placeholder="Tell us about your project *"
-                    value={formData.message}
-                    onChange={handleInputChange}
-                    className="min-h-[120px]"
-                    required
-                  />
-                </div>
-                
-                <Button onClick={handleSubmit} className="btn-gradient w-full">
-                  Send via WhatsApp
-                </Button>
+
+          <form
+            onSubmit={handleSubmit}
+            className="rounded-2xl border border-slate-700 bg-slate-900/70 p-6 sm:p-8"
+          >
+            <h3 className="text-xl font-semibold text-white mb-2 uppercase">
+              Send us a message
+            </h3>
+
+            <p className="text-sm text-slate-400 mb-6">
+              Fill in the details below. We’ll open WhatsApp with your message
+              ready to send.
+            </p>
+
+            <div className="space-y-5">
+              <div className="grid sm:grid-cols-2 gap-4">
+                <input
+                  name="name"
+                  placeholder="Your Name *"
+                  value={formData.name}
+                  onChange={handleChange}
+                  className="w-full rounded bg-slate-800 border border-slate-700 p-4 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-primary"
+                />
+
+                <input
+                  name="mobile"
+                  placeholder="Mobile Number *"
+                  value={formData.mobile}
+                  onChange={handleChange}
+                  className="w-full rounded bg-slate-800 border border-slate-700 p-4 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-primary"
+                />
               </div>
-            </CardContent>
-          </Card>
+
+              <input
+                name="company"
+                placeholder="Company Name (Optional)"
+                value={formData.company}
+                onChange={handleChange}
+                className="w-full rounded bg-slate-800 border border-slate-700 p-4 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-primary"
+              />
+
+              <textarea
+                name="message"
+                placeholder="Describe your project or requirement *"
+                value={formData.message}
+                onChange={handleChange}
+                rows={4}
+                className="w-full rounded bg-slate-800 border border-slate-700 p-4 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-primary"
+              />
+
+              <button
+                type="submit"
+                className="flex w-full items-center justify-center gap-2 rounded bg-primary p-4 font-semibold text-primary-foreground hover:bg-primary/90 transition"
+              >
+                Send via WhatsApp
+              </button>
+            </div>
+          </form>
         </div>
       </div>
     </section>
