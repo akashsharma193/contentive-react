@@ -1,80 +1,141 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Globe, Smartphone, Share2, Mail, Palette, Monitor } from "lucide-react";
+import {
+  Globe,
+  Smartphone,
+  Share2,
+  Mail,
+  Palette,
+  Monitor,
+  Check,
+} from "lucide-react";
 
-const services = [
+const SERVICES = [
   {
     title: "Website Development",
-    description: "Professional, responsive websites that drive business growth with modern design and optimal performance.",
+    description:
+      "High-performance, responsive websites built with modern technologies to ensure scalability, speed, and business growth.",
     icon: Globe,
-    features: ["Responsive Design", "E-commerce Solutions", "HRMS, ERP and CRM Software", "SEO Optimization"]
+    features: [
+      "Responsive Design",
+      "E-commerce Solutions",
+      "ERP / CRM / HRMS Systems",
+      "SEO Optimization",
+    ],
   },
   {
     title: "App Development",
-    description: "Native and cross-platform mobile applications that deliver exceptional user experiences across all devices.",
+    description:
+      "Robust mobile applications designed for seamless performance across Android and iOS platforms.",
     icon: Smartphone,
-    features: ["iOS & Android Apps", "Cross-platform Solutions", "React Native", "Flutter Development"]
+    features: [
+      "Android & iOS Apps",
+      "Cross-platform Development",
+      "React Native",
+      "Flutter Solutions",
+    ],
   },
   {
     title: "Social Media Marketing",
-    description: "Strategic social media campaigns that boost brand visibility and drive meaningful engagement with your audience.",
+    description:
+      "Result-driven social media strategies that enhance brand presence and audience engagement.",
     icon: Share2,
-    features: ["Content Strategy", "Campaign Management", "Analytics & Reporting", "Brand Building"]
+    features: [
+      "Content Strategy",
+      "Campaign Management",
+      "Analytics & Reporting",
+      "Brand Growth",
+    ],
   },
   {
-    title: "Bulk SMS/Email",
-    description: "Powerful communication solutions for reaching your customers with targeted messaging and promotional campaigns.",
+    title: "Bulk SMS & Email",
+    description:
+      "Reliable communication solutions to deliver targeted messages and promotional campaigns at scale.",
     icon: Mail,
-    features: ["Mass Communication", "Automated Campaigns", "Delivery Analytics", "Template Design"]
+    features: [
+      "Bulk Messaging",
+      "Automated Campaigns",
+      "Delivery Reports",
+      "Custom Templates",
+    ],
   },
   {
-    title: "Logo Designing",
-    description: "Creative and memorable brand identities that capture your company's essence and make lasting impressions.",
+    title: "Logo & Branding",
+    description:
+      "Creative brand identities designed to make a strong, memorable impact across digital platforms.",
     icon: Palette,
-    features: ["Brand Identity", "Logo Creation", "Visual Guidelines", "Brand Collateral"]
+    features: [
+      "Logo Design",
+      "Brand Identity",
+      "Visual Guidelines",
+      "Marketing Assets",
+    ],
   },
   {
-    title: "UI/UX Designing",
-    description: "User-centered design solutions that create intuitive interfaces and exceptional digital experiences.",
+    title: "UI / UX Design",
+    description:
+      "User-focused design solutions that deliver intuitive, engaging, and conversion-driven experiences.",
     icon: Monitor,
-    features: ["User Research", "Wireframing", "Prototyping", "Usability Testing"]
-  }
+    features: [
+      "User Research",
+      "Wireframing",
+      "Prototyping",
+      "Usability Testing",
+    ],
+  },
 ];
 
 const Services = () => {
   return (
-    <section className="py-20">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-16 slide-up">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            Our <span className="text-gradient">Services</span>
+    <section className="bg-muted/30 py-20 sm:py-24 xl:py-28">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        {/* HEADER */}
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold uppercase">
+            Our <span className="text-primary">Services</span>
           </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Comprehensive digital solutions to transform your business and accelerate growth in the digital age
+          <p className="mt-6 text-base sm:text-lg text-muted-foreground">
+            End-to-end digital solutions designed to help businesses build,
+            scale, and succeed in a competitive digital landscape.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {services.map((service, index) => (
-            <Card key={index} className="service-card group">
-              <CardHeader>
-                <div className="p-3 bg-primary/10 rounded-lg w-fit mb-4 group-hover:bg-primary/20 transition-colors">
-                  <service.icon className="w-8 h-8 text-primary" />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          {SERVICES.map((service) => {
+            const Icon = service.icon;
+            return (
+              <div
+                key={service.title}
+                className="group rounded-lg border bg-background p-6 hover:bg-secondary/5 transition-all"
+              >
+                <div className="flex items-center gap-4">
+                  <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-lg bg-primary/10">
+                    <Icon className="h-7 w-7 text-primary" />
+                  </div>
+
+                  <h3 className="text-xl font-bold mb-3 uppercase text-primary">
+                    {service.title}
+                  </h3>
                 </div>
-                <CardTitle className="text-xl">{service.title}</CardTitle>
-                <CardDescription>{service.description}</CardDescription>
-              </CardHeader>
-              <CardContent>
+
+                <p className="text-sm sm:text-base text-muted-foreground mb-5 leading-relaxed">
+                  {service.description}
+                </p>
+
                 <ul className="space-y-2">
-                  {service.features.map((feature, idx) => (
-                    <li key={idx} className="text-sm text-muted-foreground flex items-center gap-2">
-                      <div className="w-1.5 h-1.5 bg-primary rounded-full"></div>
+                  {service.features.map((feature) => (
+                    <li
+                      key={feature}
+                      className="flex items-start gap-2 text-sm text-foreground"
+                    >
+                      <span className="flex p-1 items-center justify-center rounded bg-secondary/10 text-secondary">
+                        <Check size={20} />
+                      </span>
                       {feature}
                     </li>
                   ))}
                 </ul>
-              </CardContent>
-            </Card>
-          ))}
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
